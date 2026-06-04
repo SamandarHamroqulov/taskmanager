@@ -7,21 +7,24 @@ import { Repository } from 'typeorm';
 
 @Injectable()
 export class UsersService {
-  constructor(@InjectRepository(User) private readonly userRepo: Repository<User>){}
+  constructor(
+    @InjectRepository(User) private readonly userRepo: Repository<User>,
+  ) {}
   async create(createUserDto: CreateUserDto) {
     const user = this.userRepo.create(createUserDto);
-    return await this.userRepo.save(user)
+    return await this.userRepo.save(user);
   }
 
   findAll() {
-    return this.userRepo.find()
+    return this.userRepo.find();
   }
 
   async findOne(id: number) {
-    return await this.userRepo.findBy({id})
+    return await this.userRepo.findBy({ id });
   }
-  async findByEmail (email: string) {
-    return await this.userRepo.findOne({where: {email}})
+  findByEmail(email: string) {
+    console.log('Email keldi:', email);
+    return this.userRepo.findOne({ where: { email } });
   }
 
   async update(id: number, updateUserDto: UpdateUserDto) {
@@ -29,6 +32,6 @@ export class UsersService {
   }
 
   async remove(id: number) {
-    return await this.userRepo.delete({id})
+    return await this.userRepo.delete({ id });
   }
 }
